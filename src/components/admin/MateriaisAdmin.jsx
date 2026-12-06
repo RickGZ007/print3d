@@ -133,15 +133,15 @@ export default function MateriaisAdmin() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex gap-3">
           <div className="surface px-4 py-3 text-center min-w-[80px]">
-            <p className="text-2xl font-black text-primary">{materiais.length}</p>
+            <p className="text-2xl font-display font-bold text-primary">{materiais.length}</p>
             <p className="text-xs text-muted">total</p>
           </div>
           <div className="bg-success-bg border border-success-border rounded-2xl px-4 py-3 text-center min-w-[80px]">
-            <p className="text-2xl font-black text-success">{ativos}</p>
+            <p className="text-2xl font-display font-bold text-success">{ativos}</p>
             <p className="text-xs text-success/70">ativos</p>
           </div>
           <div className="bg-error-bg border border-error-border rounded-2xl px-4 py-3 text-center min-w-[80px]">
-            <p className="text-2xl font-black text-error">{inativos}</p>
+            <p className="text-2xl font-display font-bold text-error">{inativos}</p>
             <p className="text-xs text-error/70">inativos</p>
           </div>
         </div>
@@ -229,7 +229,7 @@ export default function MateriaisAdmin() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <h3 className="text-lg font-black text-primary">{m.nome}</h3>
+                  <h3 className="text-lg font-display font-bold text-primary">{m.nome}</h3>
                   {m.destaque && (
                     <span className="text-xs bg-accent-muted text-accent border border-accent/20 px-2 py-0.5 rounded-full font-semibold">
                       {m.destaque}

@@ -1,8 +1,22 @@
+# Dependências
 node_modules/
+
+# Build
 dist/
+
+# Variáveis de ambiente (credenciais)
 .env
 .env.*
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# Sistema
 .DS_Store
 Thumbs.db
+
+# Editores
 .vscode/
 .idea/
+*.log

@@ -50,15 +50,15 @@ export default function MaterialsManager() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex gap-3">
           <div className="surface px-4 py-3 text-center min-w-[80px]">
-            <p className="text-2xl font-black text-primary">{cores.length}</p>
+            <p className="text-2xl font-display font-bold text-primary">{cores.length}</p>
             <p className="text-xs text-muted mt-1">Total</p>
           </div>
           <div className="bg-success-bg border border-success-border rounded-2xl px-4 py-3 text-center min-w-[80px]">
-            <p className="text-2xl font-black text-success">{emEstoque}</p>
+            <p className="text-2xl font-display font-bold text-success">{emEstoque}</p>
             <p className="text-xs text-success/70 mt-1">Em estoque</p>
           </div>
           <div className="bg-error-bg border border-error-border rounded-2xl px-4 py-3 text-center min-w-[80px]">
-            <p className="text-2xl font-black text-error">{indisponivel}</p>
+            <p className="text-2xl font-display font-bold text-error">{indisponivel}</p>
             <p className="text-xs text-error/70 mt-1">Indisponível</p>
           </div>
         </div>

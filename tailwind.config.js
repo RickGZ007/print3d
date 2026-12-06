@@ -4,13 +4,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:    ["Barlow", "sans-serif"],
-        display: ["Barlow Condensed", "Barlow", "sans-serif"],
+        sans:    ["Inter", "system-ui", "sans-serif"],
+        display: ["Space Grotesk", "Archivo", "sans-serif"],
+        mono:    ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       colors: {
         accent:               "var(--color-accent)",
         "accent-hover":       "var(--color-accent-hover)",
         "accent-muted":       "var(--color-accent-muted)",
+        cyan:                 "var(--color-cyan)",
+        "cyan-soft":          "var(--color-cyan-soft)",
+        violet:               "var(--color-violet)",
+        "violet-soft":        "var(--color-violet-soft)",
+        magenta:              "var(--color-magenta)",
         page:                 "var(--color-bg-page)",
         surface:              "var(--color-bg-surface)",
         surface2:             "var(--color-bg-surface-2)",

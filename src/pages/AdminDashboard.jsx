@@ -7,7 +7,9 @@ import ProjectForm from "../components/ProjectForm";
 import MaterialsManager from "../components/admin/MaterialsManager";
 import MateriaisAdmin from "../components/admin/MateriaisAdmin";
 import SobreNosManager from "../components/admin/SobreNosManager";
-import { projetosApi } from "../services/api";
+import CategoriasAdmin from "../components/admin/CategoriasAdmin";
+import Precificador from "../components/admin/Precificador";
+import { projetosApi, categoriasApi } from "../services/api";
 import { resolveImageUrl } from "../services/imageUtils";
 
 const BADGE = {
@@ -19,10 +21,12 @@ const BADGE = {
 };
 
 const TAB_TITLES = {
-  projetos:  "Gerenciar Projetos",
-  materiais: "Materiais",
-  cores:     "Cores / Filamentos",
-  sobre:     "Sobre Nós",
+  projetos:   "Gerenciar Projetos",
+  categorias: "Categorias",
+  materiais:  "Materiais",
+  cores:      "Cores / Filamentos",
+  precos:     "Precificador de Projetos",
+  sobre:      "Sobre Nós",
 };
 
 export default function AdminDashboard() {
@@ -39,6 +43,7 @@ export default function AdminDashboard() {
   const [editTarget, setEditTarget]= useState(null);
   const [deleteId,   setDeleteId]  = useState(null);
   const [deleting,   setDeleting]  = useState(false);
+  const [categorias, setCategorias] = useState([]);
 
   const fetchProjetos = useCallback(async () => {
     setLoading(true); setApiError("");
@@ -48,6 +53,15 @@ export default function AdminDashboard() {
   }, []);
 
   useEffect(() => { if (activeTab === "projetos") fetchProjetos(); }, [activeTab, fetchProjetos]);
+  // Carrega categorias para colorir os badges
+  useEffect(() => { categoriasApi.listar().then(setCategorias).catch(console.error); }, []);
+
+  // Retorna estilo de cor para uma categoria (usa a cor cadastrada no banco)
+  const corCategoria = (nome) => {
+    const cat = categorias.find((c) => c.nome === nome);
+    if (cat) return { backgroundColor: cat.cor + "22", color: cat.cor };
+    return null;
+  };
 
   const abrirFormNovo = () => { setEditTarget(null); setFormOpen(true); setSaveError(""); };
   const abrirFormEdit = (p) => { setEditTarget(p);   setFormOpen(true); setSaveError(""); };
@@ -84,15 +98,16 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-page text-primary flex flex-col md:flex-row">
       <AdminSidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <main className="flex-1 flex flex-col overflow-hidden">
+      {/* pt-14 dá espaço pro topo fixo mobile; pb-20 pro menu inferior fixo */}
+      <main className="flex-1 flex flex-col overflow-hidden pt-14 md:pt-0 pb-20 md:pb-0">
         <header className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border bg-surface/50">
           <div>
-            <h1 className="text-lg font-black text-primary">{TAB_TITLES[activeTab]}</h1>
-            <p className="text-xs text-muted">Olá, {user?.email}</p>
+            <h1 className="text-lg font-display font-bold text-primary">{TAB_TITLES[activeTab]}</h1>
+            <p className="text-xs text-muted hidden md:block">Olá, {user?.email}</p>
           </div>
           <button onClick={handleLogout}
-            className="flex items-center gap-2 text-xs text-secondary hover:text-error bg-surface px-3 py-2 rounded-lg border border-border transition-colors">
-            <LogOut className="w-3.5 h-3.5" /><span className="hidden sm:inline">Sair</span>
+            className="hidden md:flex items-center gap-2 text-xs text-secondary hover:text-error bg-surface px-3 py-2 rounded-lg border border-border transition-colors">
+            <LogOut className="w-3.5 h-3.5" /><span>Sair</span>
           </button>
         </header>
 
@@ -103,7 +118,7 @@ export default function AdminDashboard() {
             <div className="flex flex-col gap-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="surface px-4 py-3 text-center min-w-[80px]">
-                  <p className="text-2xl font-black text-primary">{projetos.length}</p>
+                  <p className="text-2xl font-display font-bold text-primary">{projetos.length}</p>
                   <p className="text-xs text-muted">projetos</p>
                 </div>
                 <div className="flex gap-2">
@@ -152,7 +167,7 @@ export default function AdminDashboard() {
                           className="w-14 h-14 object-cover rounded-lg flex-shrink-0 bg-surface2" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-primary truncate">{p.titulo}</p>
-                          <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${BADGE[p.categoria] || "bg-surface2 text-secondary"}`}>{p.categoria}</span>
+                          <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${corCategoria(p.categoria) ? "" : BADGE[p.categoria] || "bg-surface2 text-secondary"}`} style={corCategoria(p.categoria) || undefined}>{p.categoria}</span>
                           <p className="text-xs text-muted mt-1 line-clamp-1">{p.finalidade}</p>
                         </div>
                         <div className="flex flex-col gap-1.5">
@@ -187,7 +202,7 @@ export default function AdminDashboard() {
                               </div>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`text-xs font-medium px-2 py-1 rounded-full ${BADGE[p.categoria] || "bg-surface2 text-secondary"}`}>{p.categoria}</span>
+                              <span className={`text-xs font-medium px-2 py-1 rounded-full ${corCategoria(p.categoria) ? "" : BADGE[p.categoria] || "bg-surface2 text-secondary"}`} style={corCategoria(p.categoria) || undefined}>{p.categoria}</span>
                             </td>
                             <td className="px-4 py-3 text-secondary text-xs">{p.material}</td>
                             <td className="px-4 py-3 text-muted text-xs max-w-[200px] truncate hidden lg:table-cell">{p.finalidade}</td>
@@ -215,6 +230,11 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {/* ── CATEGORIAS ── */}
+          {activeTab === "categorias" && (
+            <div className="surface p-6"><CategoriasAdmin /></div>
+          )}
+
           {/* ── MATERIAIS (CRUD) ── */}
           {activeTab === "materiais" && (
             <div className="surface p-6"><MateriaisAdmin /></div>
@@ -223,6 +243,10 @@ export default function AdminDashboard() {
           {/* ── CORES / FILAMENTOS ── */}
           {activeTab === "cores" && (
             <div className="surface p-6"><MaterialsManager /></div>
+          )}
+
+          {activeTab === "precos" && (
+            <Precificador />
           )}
 
           {/* ── SOBRE NÓS ── */}

@@ -77,7 +77,7 @@ export default function SobreNosManager() {
       {(titulo || texto) && (
         <div className="surface p-5 border-accent/20">
           <p className="text-[10px] text-muted uppercase tracking-widest mb-3">Preview</p>
-          <h3 className="text-2xl font-black text-primary mb-3">{titulo}</h3>
+          <h3 className="text-2xl font-display font-bold text-primary mb-3">{titulo}</h3>
           <p className="text-secondary text-sm leading-relaxed">{texto}</p>
         </div>
       )}

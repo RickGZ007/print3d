@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Printer, LogIn, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { LogIn, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/logo.jpg";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -27,10 +28,10 @@ export default function LoginPage() {
 
       <div className="relative w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-accent rounded-2xl mb-4 shadow-lg shadow-accent/30">
-            <Printer className="w-7 h-7 text-btn-primary-text" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 overflow-hidden border border-accent/30 shadow-lg shadow-accent/20">
+            <img src={logo} alt="Cami Impressões 3D" className="w-full h-full object-cover" />
           </div>
-          <h1 className="text-2xl font-black text-primary">PRINT<span className="text-accent">3D</span></h1>
+          <h1 className="text-2xl font-display font-bold text-primary">Cami Impressões <span className="text-halo">3D</span></h1>
           <p className="text-muted text-sm mt-1">Painel Administrativo</p>
         </div>
 
