@@ -205,7 +205,8 @@ export default function LandingPage() {
                 }`}>{cat}</button>
             ))}
           </div>
-          {loadingProjetos ? (
+          {/* Os produtos fixos aparecem na hora; não esperam o banco responder */}
+          {loadingProjetos && todosProdutos.length === 0 ? (
             <div className="flex items-center justify-center py-20 gap-3 text-secondary">
               <div className="w-5 h-5 border-2 border-accent border-t-transparent rounded-full animate-spin" />
               <span className="text-sm">Carregando projetos...</span>
