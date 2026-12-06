@@ -1,6 +1,6 @@
 import { Target, ShoppingBag, Layers, MessageCircle, Instagram } from "lucide-react";
 import { resolveImageUrl } from "../services/imageUtils";
-import { LINK_WHATSAPP, LINK_INSTAGRAM } from "../config/site";
+import { LINK_WHATSAPP } from "../config/site";
 
 const BADGE = {
   Industrial:   "bg-badge-industrial-bg  text-badge-industrial-text",
@@ -80,16 +80,18 @@ export default function ProjectCard({ projeto, corCategoria }) {
               rel="noopener noreferrer"
               className="btn-primary justify-center text-sm"
             >
-              <MessageCircle className="w-4 h-4" /> Pedir pelo WhatsApp
+              <MessageCircle className="w-4 h-4" /> Pedir orçamento pelo WhatsApp
             </a>
-            <a
-              href={projeto.link_instagram || LINK_INSTAGRAM}
+            {projeto.link_instagram && (
+              <a
+                href={projeto.link_instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary justify-center text-sm"
             >
               <Instagram className="w-4 h-4" /> Ver no Instagram
             </a>
+            )}
           </div>
         )}
       </div>
