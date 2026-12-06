@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Crosshair, Layers, Zap, Upload, CheckCircle, Printer, MessageCircle, Mail, ChevronRight, Star, ChevronDown } from "lucide-react";
+import { Crosshair, Layers, Zap, Upload, CheckCircle, Printer, MessageCircle, ChevronRight, Star } from "lucide-react";
 import Navbar from "../components/Navbar";
 import ProjectCard from "../components/ProjectCard";
 import { projetosApi, coresApi, materiaisApi, configApi, categoriasApi } from "../services/api";
@@ -307,7 +307,7 @@ export default function LandingPage() {
             Escolha o canal de preferência — respondemos rapidamente.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch max-w-xl mx-auto">
 
             {/* WhatsApp da Cami */}
             <WhatsAppCard />
@@ -324,20 +324,6 @@ export default function LandingPage() {
               <div className="text-center min-h-[3rem] flex flex-col justify-start">
                 <p className="font-bold text-primary text-sm mb-1">Instagram</p>
                 <p className="text-xs text-muted">@camiimpressoes3d</p>
-              </div>
-            </a>
-
-            {/* Gmail */}
-            <a href="mailto:studiogc@studiogc.com.br"
-              className="group flex flex-col items-center justify-center gap-4 p-8 surface hover:border-[#EA4335]/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#EA4335]/10 h-full">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-[#EA4335]/10 border border-[#EA4335]/20 group-hover:bg-[#EA4335]/20 transition-colors">
-                <svg className="w-7 h-7 text-[#EA4335]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.909 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
-                </svg>
-              </div>
-              <div className="text-center min-h-[3rem] flex flex-col justify-start">
-                <p className="font-bold text-primary text-sm mb-1">E-mail</p>
-                <p className="text-xs text-muted">Para orçamentos detalhados</p>
               </div>
             </a>
 
