@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Regras de segurança do Firestore — Cami Impressões 3D
+// Leitura: pública (o site precisa mostrar os dados para qualquer visitante).
+// Escrita: só para o usuário admin (painel em /admin/login).
+// Qualquer coleção que não esteja listada aqui fica totalmente bloqueada.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // UID do usuário admin (Authentication > Usuários > coluna "UID do usuário").
+    // Para liberar outro admin, acrescente: || request.auth.uid == "OUTRO_UID"
+    function admin() {
+      return request.auth != null && request.auth.uid == "8cBUtBJrfsYKuYUVd0HpkjRGnoi1";
+    }
+
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /filaments/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /materials/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /site_config/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+  }
+}

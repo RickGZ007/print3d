@@ -20,7 +20,7 @@ export const EMPRESA = {
   cidade:      "Curitiba",        // ajuste para a cidade real
   estado:      "PR",              // ajuste para o estado real
   pais:        "BR",
-  site:        "https://studio-gc-3d.web.app",  // ajuste apos o deploy
+  site:        "https://cami-impressoes-3d.web.app",
   instagram:   "https://www.instagram.com/camiimpressoes3d/",
   whatsapp:    "5541997993826",
 };

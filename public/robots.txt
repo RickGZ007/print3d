@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/login
 
-Sitemap: https://studio-gc-3d.web.app/sitemap.xml
+Sitemap: https://cami-impressoes-3d.web.app/sitemap.xml
