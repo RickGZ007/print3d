@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, ShoppingBag } from "lucide-react";
-import { LINK_LOJA } from "../config/site";
+import { Menu, X } from "lucide-react";
 
 // IMPORTAÇÃO DA LOGO
 import logo from "../assets/logo.jpg";
@@ -66,15 +65,6 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            {/* Botão LOJA */}
-            <a
-              href={LINK_LOJA}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-sm shadow-lg shadow-accent/20"
-            >
-              <ShoppingBag className="w-4 h-4" /> Loja
-            </a>
           </nav>
 
           {/* MENU MOBILE — hambúrguer */}
@@ -107,15 +97,6 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          {/* Botão LOJA no mobile */}
-          <a
-            href={LINK_LOJA}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary justify-center mt-1"
-          >
-            <ShoppingBag className="w-4 h-4" /> Ir para a Loja
-          </a>
         </div>
       </div>
     </header>
