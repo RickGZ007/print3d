@@ -4,9 +4,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── LOJA ──────────────────────────────────────────────────────────────────────
-// O botão "Loja" do menu foi retirado: os pedidos são feitos pelo WhatsApp e
-// pelo Instagram. Cada produto ainda pode ter o seu próprio link de loja,
-// preenchido no painel admin (campo "Link da Loja").
+// Para onde vai o botão "Loja" do menu. Enquanto não tem loja online, ele
+// leva para o Instagram da Cami. Quando abrir a loja, troque o link só aqui.
+// Cada produto ainda pode ter o seu próprio link de loja, preenchido no
+// painel admin (campo "Link da Loja").
+export const LINK_LOJA = "https://www.instagram.com/camiimpressoes3d/";
 
 // Link do painel de vendas (Shopee Seller Center) — usado no admin
 export const LINK_SELLER_CENTER = "https://seller.shopee.com.br";
